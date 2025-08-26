@@ -1,25 +1,16 @@
 // api/ai-chat.js
-export default async function handler(req, res) {
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-  if (req.method === "GET") {
-    return res.status(200).json({ ok: true, route: "ai-chat" });
-  }
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+module.exports = async (req, res) => {
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method === "HEAD")    return res.status(200).end();
+  if (req.method === "GET")     return res.status(200).json({ ok: true, route: "ai-chat" });
+  if (req.method !== "POST")    return res.status(405).json({ error: "Method not allowed" });
 
   try {
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) return res.status(500).json({ error: "Missing OPENAI_API_KEY" });
 
     let body = {};
-    try {
-      body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    } catch {
-      body = {};
-    }
+    try { body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {}); } catch { body = {}; }
 
     const { history = [], message } = body;
     if (!message) return res.status(400).json({ error: "Missing message" });
@@ -52,5 +43,5 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Server error", detail: String(e) });
   }
-}
+};
 

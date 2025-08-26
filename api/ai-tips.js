@@ -1,27 +1,18 @@
 // api/ai-tips.js
-export default async function handler(req, res) {
-  // Autoriser OPTIONS (preflight) et GET (ping)
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-  if (req.method === "GET") {
-    return res.status(200).json({ ok: true, route: "ai-tips" });
-  }
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+module.exports = async (req, res) => {
+  // Autoriser OPTIONS/GET/HEAD (preflight, ping, preview)
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method === "HEAD")    return res.status(200).end();
+  if (req.method === "GET")     return res.status(200).json({ ok: true, route: "ai-tips" });
+  if (req.method !== "POST")    return res.status(405).json({ error: "Method not allowed" });
 
   try {
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) return res.status(500).json({ error: "Missing OPENAI_API_KEY" });
 
-    // Body safe-parse
+    // Body safe-parse (selon l'environnement Vercel, req.body peut être string ou objet)
     let body = {};
-    try {
-      body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    } catch {
-      body = {};
-    }
+    try { body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {}); } catch { body = {}; }
 
     const { context } = body;
     if (!context) return res.status(400).json({ error: "Missing context" });
@@ -51,5 +42,5 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: "Server error", detail: String(e) });
   }
-}
+};
 
