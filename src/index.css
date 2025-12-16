@@ -1,13 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fond global réel du document (overscroll) */
+html,
+body {
+  background-color: #101010; /* gris foncé permanent */
+  color: #eaeaea;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
+
+/* Privacy Guardian UI helpers */
+.pg-card {
+  @apply rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1c]
+    shadow-[0_10px_30px_rgba(0,0,0,0.20)] p-5 md:p-6;
+}
+
+.pg-title {
+  @apply text-[#4befa0] font-semibold text-lg;
+}
+
+.pg-muted {
+  @apply text-black/60 dark:text-white/60;
+}
+
